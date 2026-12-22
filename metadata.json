@@ -1,0 +1,6 @@
+{
+  "name": "LinguaNER",
+  "description": "Urdu & Hindi Named Entity Recognition System — interactive NLP research dashboard for visualizing and analyzing named entities in Devanagari and Urdu scripts.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
