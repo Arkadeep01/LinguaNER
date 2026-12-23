@@ -1,4 +1,4 @@
-export type LanguageCode = 'hi' | 'ur';
+export type LanguageCode = 'en' | 'bn' | 'ta' | 'hi' | 'mr';
 
 export type EntityLabel =
   | 'PERSON'
@@ -155,20 +155,53 @@ export const ENTITY_META: Record<EntityLabel, EntityMeta> = {
 
 export const LANGUAGE_META: Record<
   LanguageCode,
-  { code: LanguageCode; name: string; nativeName: string; script: string; dir: 'ltr' | 'rtl' }
+  {
+    code: LanguageCode;
+    name: string;
+    nativeName: string;
+    script: string;
+    dir: 'ltr' | 'rtl';
+    fontClass: string;
+  }
 > = {
+  en: {
+    code: 'en',
+    name: 'English',
+    nativeName: 'English',
+    script: 'Latin',
+    dir: 'ltr',
+    fontClass: 'font-sans',
+  },
+  bn: {
+    code: 'bn',
+    name: 'Bengali',
+    nativeName: 'বাংলা',
+    script: 'Bengali',
+    dir: 'ltr',
+    fontClass: 'font-sans',
+  },
+  ta: {
+    code: 'ta',
+    name: 'Tamil',
+    nativeName: 'தமிழ்',
+    script: 'Tamil',
+    dir: 'ltr',
+    fontClass: 'font-sans',
+  },
   hi: {
     code: 'hi',
     name: 'Hindi',
     nativeName: 'हिन्दी',
     script: 'Devanagari',
     dir: 'ltr',
+    fontClass: 'font-hindi',
   },
-  ur: {
-    code: 'ur',
-    name: 'Urdu',
-    nativeName: 'اردو',
-    script: 'Nastaliq (RTL)',
-    dir: 'rtl',
+  mr: {
+    code: 'mr',
+    name: 'Marathi',
+    nativeName: 'मराठी',
+    script: 'Devanagari',
+    dir: 'ltr',
+    fontClass: 'font-hindi',
   },
 };

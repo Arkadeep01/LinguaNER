@@ -19,6 +19,8 @@ import {
   type TextSegment,
 } from '../types/ner';
 
+const SUPPORTED_LANGUAGES: LanguageCode[] = ['en', 'bn', 'ta', 'hi', 'mr'];
+
 interface AnalyzerPageProps {
   language: LanguageCode;
   text: string;
@@ -111,7 +113,10 @@ export function AnalyzerPage({
 
   const langMeta = LANGUAGE_META[language];
   const isRtl = langMeta.dir === 'rtl';
-  const resultIsRtl = (analyzedLanguage ?? language) === 'ur';
+
+  const activeResultLang = analyzedLanguage ?? language;
+  const resultLangMeta = LANGUAGE_META[activeResultLang];
+  const resultIsRtl = resultLangMeta.dir === 'rtl';
 
   const segments = useMemo(
     () => (analyzedText ? segmentText(analyzedText, entities) : []),
@@ -176,12 +181,12 @@ export function AnalyzerPage({
 
   const handleExportCsv = () => {
     if (!entities.length) return;
-    const csv = buildCsv(entities, analyzedLanguage ?? language);
+    const csv = buildCsv(entities, activeResultLang);
     const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.setAttribute('download', `linguaner-entities-${analyzedLanguage ?? language}.csv`);
+    link.setAttribute('download', `linguaner-entities-${activeResultLang}.csv`);
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -196,7 +201,7 @@ export function AnalyzerPage({
             NER Analyzer
           </h1>
           <p className="text-sm text-slate-600">
-            Run live named entity extraction against your backend endpoint.
+            Run live named entity extraction across English, Bengali, Tamil, Hindi, and Marathi.
           </p>
         </div>
         <p className="text-xs text-slate-500 font-mono">POST {ANALYZE_ENDPOINT}</p>
@@ -205,8 +210,8 @@ export function AnalyzerPage({
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-2 items-stretch">
         <section className="flex flex-col rounded-xl border border-slate-200 bg-white overflow-hidden">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 px-5 py-3.5 bg-slate-50/60">
-            <div className="inline-flex items-center rounded-lg bg-slate-200/70 p-1" role="group">
-              {(['hi', 'ur'] as LanguageCode[]).map((code) => {
+            <div className="inline-flex flex-wrap items-center rounded-lg bg-slate-200/70 p-1" role="group">
+              {SUPPORTED_LANGUAGES.map((code) => {
                 const meta = LANGUAGE_META[code];
                 const active = language === code;
                 return (
@@ -217,11 +222,11 @@ export function AnalyzerPage({
                       onLanguageChange(code);
                       setError(null);
                     }}
-                    className={`rounded-md px-3.5 py-1.5 text-xs font-semibold ${
+                    className={`rounded-md px-3 py-1.5 text-xs font-semibold ${
                       active ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600'
                     }`}
                   >
-                    {meta.name} · {meta.nativeName}
+                    {meta.name}
                   </button>
                 );
               })}
@@ -253,10 +258,10 @@ export function AnalyzerPage({
               dir={langMeta.dir}
               lang={language}
               rows={8}
-              placeholder="Paste or type text to analyze..."
+              placeholder={`Paste or type ${langMeta.name} text to analyze...`}
               className={`w-full flex-1 resize-y min-h-[220px] rounded-lg border border-slate-200 bg-slate-50/40 px-4 py-3.5 text-slate-900 ${
-                isRtl ? 'font-urdu text-lg text-right' : 'font-hindi text-base text-left'
-              }`}
+                langMeta.fontClass
+              } ${isRtl ? 'text-lg text-right' : 'text-base text-left'}`}
             />
 
             {error && (
@@ -271,7 +276,7 @@ export function AnalyzerPage({
 
             <div className="mt-4 flex items-center justify-between pt-2 border-t border-slate-100">
               <span className="font-mono text-xs text-slate-500 tabular-nums">
-                {text.length.toLocaleString()} characters
+                {text.length.toLocaleString()} characters · {langMeta.script}
               </span>
               <button
                 type="button"
@@ -300,7 +305,9 @@ export function AnalyzerPage({
             <div>
               <h2 className="text-sm font-semibold text-slate-900">Highlighted entity output</h2>
               <p className="text-xs text-slate-500">
-                {resultSource === 'api' ? 'Live backend prediction' : 'Awaiting analysis'}
+                {resultSource === 'api'
+                  ? `Live backend prediction · ${resultLangMeta.name}`
+                  : 'Awaiting analysis'}
               </p>
             </div>
             <button
@@ -326,10 +333,11 @@ export function AnalyzerPage({
             ) : (
               <>
                 <div
-                  dir={resultIsRtl ? 'rtl' : 'ltr'}
+                  dir={resultLangMeta.dir}
+                  lang={activeResultLang}
                   className={`rounded-lg border border-slate-100 bg-slate-50/50 px-5 py-4 ${
-                    resultIsRtl ? 'font-urdu text-right' : 'font-hindi text-left'
-                  }`}
+                    resultLangMeta.fontClass
+                  } ${resultIsRtl ? 'text-right' : 'text-left'}`}
                 >
                   {segments.map((seg, idx) => {
                     if (!seg.entity) return <span key={`${seg.start}-${idx}`}>{seg.text}</span>;

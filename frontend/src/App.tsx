@@ -12,6 +12,7 @@ import { DashboardPage } from './pages/DashboardPage';
 import { EntityExplorerPage } from './pages/EntityExplorerPage';
 import { EvaluationPage } from './pages/EvaluationPage';
 import { ModelInfoPage } from './pages/ModelInfoPage';
+import { ANALYZE_ENDPOINT } from './services/nerApi';
 import type {
   AnalysisHistoryItem,
   EntityPrediction,
@@ -117,7 +118,7 @@ export default function App() {
         <footer className="border-t border-slate-200 bg-white px-4 py-4 sm:px-6 lg:px-8">
           <div className="mx-auto flex max-w-[1280px] flex-col gap-1 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between">
             <p>LinguaNER — Multilingual Named Entity Recognition System</p>
-            <p>Live backend mode · Connected to </p>
+            <p>Live backend mode · Connected to {ANALYZE_ENDPOINT}</p>
           </div>
         </footer>
       </div>

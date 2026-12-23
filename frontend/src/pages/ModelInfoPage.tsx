@@ -1,17 +1,19 @@
-import { ENTITY_LABELS, ENTITY_META } from '../types/ner';
+import { ANALYZE_ENDPOINT } from "../services/nerApi";
+import { ENTITY_LABELS, ENTITY_META } from "../types/ner";
 
 export function ModelInfoPage() {
   return (
     <div className="space-y-8">
       <div className="border-b border-slate-200 pb-5">
         <p className="text-xs font-medium text-indigo-600">
-          Pre-training specification · Placeholder values
+          Active 5-language inference configuration
         </p>
         <h1 className="mt-1 text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
           Model Information
         </h1>
         <p className="mt-1 text-sm text-slate-600 max-w-2xl">
-          Technical blueprint for the Hindi and Urdu Named Entity Recognition pipeline. Update these placeholder entries once final training checkpoints and corpus statistics are finalized.
+          Multilingual NER pipeline serving English (spaCy) and Bengali, Tamil,
+          Hindi, and Marathi (Hugging Face token-classification) behind Flask.
         </p>
       </div>
 
@@ -21,13 +23,15 @@ export function ModelInfoPage() {
           <div>
             <p className="text-xs font-medium text-slate-500">Model Version</p>
             <p className="mt-1 text-base font-semibold text-slate-900 font-mono">
-              v0.1.0-draft
+              v0.2.0-multi
             </p>
           </div>
           <div>
-            <p className="text-xs font-medium text-slate-500">Target Languages</p>
+            <p className="text-xs font-medium text-slate-500">
+              Target Languages
+            </p>
             <p className="mt-1 text-base font-semibold text-slate-900">
-              Hindi (hi) · Urdu (ur)
+              EN · BN · TA · HI · MR
             </p>
           </div>
           <div>
@@ -37,15 +41,15 @@ export function ModelInfoPage() {
             </p>
           </div>
           <div>
-            <p className="text-xs font-medium text-slate-500">Inference Contract</p>
+            <p className="text-xs font-medium text-slate-500">
+              Inference Contract
+            </p>
             <p className="mt-1 text-base font-semibold text-slate-900 font-mono">
-              POST /api/analyze
+              POST {ANALYZE_ENDPOINT}
             </p>
           </div>
         </div>
       </section>
-
-
 
       {/* Named Entity Categories */}
       <section className="rounded-xl border border-slate-200 bg-white overflow-hidden">
@@ -54,7 +58,8 @@ export function ModelInfoPage() {
             Named entity categories
           </h2>
           <p className="text-xs text-slate-500">
-            Standard six-class annotation taxonomy used across both Hindi and Urdu datasets
+            Normalized six-class annotation taxonomy across all 5 supported
+            languages
           </p>
         </div>
         <div className="overflow-x-auto">
@@ -73,7 +78,9 @@ export function ModelInfoPage() {
                 return (
                   <tr key={label} className="hover:bg-slate-50/70">
                     <td className="px-6 py-3.5 whitespace-nowrap">
-                      <span className={`font-mono text-xs font-semibold ${meta.textClass}`}>
+                      <span
+                        className={`font-mono text-xs font-semibold ${meta.textClass}`}
+                      >
                         {meta.label}
                       </span>
                     </td>
@@ -112,28 +119,31 @@ export function ModelInfoPage() {
           </span>
         </div>
         <p className="mt-2 text-xs text-slate-300 max-w-2xl leading-relaxed">
-          To connect a trained Flask or FastAPI model, set <code className="text-indigo-200">USE_MOCK_API = false</code> inside <code className="text-indigo-200">src/services/nerApi.ts</code> and expose the following JSON endpoint:
+          Live mode is active in{" "}
+          <code className="text-indigo-200">src/services/nerApi.ts</code> and
+          sends requests to{" "}
+          <code className="text-indigo-200">POST {ANALYZE_ENDPOINT}</code>:
         </p>
         <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2">
           <pre className="overflow-x-auto rounded-lg bg-slate-950/70 p-4 font-mono text-xs text-slate-200 leading-relaxed">
-{`POST /api/analyze
+            {`POST /api/analyze
 Content-Type: application/json
 
 {
-  "text": "राहुल गांधी नई दिल्ली पहुंचे।",
+  "text": "नरेंद्र मोदी नई दिल्ली में पहुंचे।",
   "language": "hi"
 }`}
           </pre>
           <pre className="overflow-x-auto rounded-lg bg-slate-950/70 p-4 font-mono text-xs text-slate-200 leading-relaxed">
-{`{
+            {`{
   "language": "hi",
   "entities": [
     {
-      "text": "राहुल गांधी",
+      "text": "नरेंद्र मोदी",
       "label": "PERSON",
       "start": 0,
-      "end": 11,
-      "confidence": 0.98
+      "end": 12,
+      "confidence": 0.9991
     }
   ]
 }`}

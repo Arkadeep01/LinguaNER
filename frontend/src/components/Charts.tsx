@@ -45,11 +45,11 @@ export function CorpusDistributionChart({ data }: { data: StackedBarRow[] }) {
             >
               <div className="mb-1.5 flex items-baseline justify-between gap-3 text-sm">
                 <span className="font-medium text-slate-800">{meta.label}</span>
-                <span className="font-mono text-xs text-slate-600 tabular-nums">
-                  {isHovered
-                    ? `HI ${item.hindi.toLocaleString()} · UR ${item.urdu.toLocaleString()} (${total.toLocaleString()})`
-                    : total.toLocaleString()}
-                </span>
+                  <span className="font-mono text-xs text-slate-600 tabular-nums">
+                    {isHovered
+                      ? `${item.label} · ${(total ?? 0).toLocaleString()}`
+                      : (total ?? 0).toLocaleString()}
+                  </span>
               </div>
               <div className="flex h-3 w-full overflow-hidden rounded-full bg-slate-100">
                 <div

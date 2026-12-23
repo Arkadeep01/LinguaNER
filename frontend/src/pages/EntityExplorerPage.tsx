@@ -66,8 +66,11 @@ export function EntityExplorerPage({ history }: EntityExplorerPageProps) {
           className="rounded-lg border border-slate-200 px-3 py-2 text-xs"
         >
           <option value="ALL">All languages</option>
+          <option value="en">English</option>
           <option value="hi">Hindi</option>
-          <option value="ur">Urdu</option>
+          <option value="bn">Bengali</option>
+          <option value="ta">Tamil</option>
+          <option value="mr">Marathi</option>
         </select>
         <select
           value={labelFilter}
